@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monólito Muralha — Carteira 50+ Anos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <main class="app">
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="brand">
+        <div class="shield">◆</div>
+        <div>
+          <h1>MONÓLITO MURALHA</h1>
+          <p>Carteira Previdenciária • 50+ Anos</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Resumo (Sinais Vitais) -->
+    <section class="summary-grid">
+      <div class="card stat">
+        <span class="label">Patrimônio Total</span>
+        <strong id="stat-total">R$ 0,00</strong>
+      </div>
+      <div class="card stat">
+        <span class="label">Cofre Travado</span>
+        <strong id="stat-cofre">R$ 0,00</strong>
+      </div>
+      <div class="card stat">
+        <span class="label">Rentabilidade</span>
+        <strong id="stat-rent" class="gold">+0,0% vs CDI</strong>
+      </div>
+    </section>
+
+    <!-- Botões de Ação Rápida -->
+    <section class="actions">
+      <button class="btn-primary" onclick="abrirModal(false)">+ Adicionar Ativo / Cofre</button>
+      <button class="btn-secondary" onclick="abrirModal(true)">+ Aporte no Cofre</button>
+    </section>
+
+    <!-- Gráfico de Rentabilidade vs Benchmarks -->
+    <section class="card chart-card">
+      <div class="chart-header">
+        <div>
+          <h2>Rentabilidade vs Benchmarks</h2>
+          <p class="legend">
+            <span class="dot gold"></span> Muralha
+            <span class="dot cdi"></span> CDI
+            <span class="dot selic"></span> Selic
+            <span class="dot ibov"></span> IBOV
+          </p>
+        </div>
+        <div class="periods">
+          <button class="period-btn" data-p="1M">1M</button>
+          <button class="period-btn" data-p="6M">6M</button>
+          <button class="period-btn active" data-p="1A">1A</button>
+          <button class="period-btn" data-p="5A">5A</button>
+          <button class="period-btn" data-p="MAX">MAX</button>
+        </div>
+      </div>
+      <svg id="chart-svg" viewBox="0 0 360 120" class="chart-svg"></svg>
+    </section>
+
+    <!-- Lista de Ativos -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Ativos em Monitoramento (<span id="count-ativos">0</span>)</h2>
+      </div>
+      <div id="lista-ativos" class="ativos-list"></div>
+    </section>
+
+    <!-- Rodapé / Backup -->
+    <footer class="footer-actions">
+      <button class="btn-ghost" onclick="exportarBackup()">Exportar Backup (.json)</button>
+      <label class="btn-ghost" style="cursor:pointer;">
+        Importar Backup
+        <input type="file" accept=".json" hidden onchange="importarBackup(event)" />
+      </label>
+    </footer>
+  </main>
+
+  <!-- Modal + Adicionar Ativo / Cofre -->
+  <div id="modal-bg" class="modal-bg" onclick="if(event.target===this) fecharModal()">
+    <div class="modal card">
+      <div class="modal-header">
+        <h3>+ Adicionar Ativo / Cofre</h3>
+        <button class="close-btn" onclick="fecharModal()">✕</button>
+      </div>
+
+      <div class="form-group" style="position:relative;">
+        <label for="input-busca">Buscar ativo (Ação, CDB, CDI, Selic, IPCA+)</label>
+        <input id="input-busca" type="text" autocomplete="off" placeholder="Ex: WEGE3, Itaú, Tesouro IPCA+..." />
+        <div id="sugestoes" class="sugestoes"></div>
+      </div>
+
+      <div id="info-justo" class="info-justo"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-categoria">Categoria</label>
+          <select id="input-categoria">
+            <option value="Ação B3">Ação B3</option>
+            <option value="Pós-fixado">Pós-fixado (Selic/CDI)</option>
+            <option value="Prefixado">Prefixado</option>
+            <option value="Tesouro IPCA+">Tesouro IPCA+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="input-data">Data do Aporte</label>
+          <input id="input-data" type="date" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label id="label-qtd" for="input-qtd">Quantidade / Valor (R$)</label>
+          <input id="input-qtd" type="number" step="0.01" placeholder="Ex: 10 ou 1000" />
+        </div>
+        <div class="form-group">
+          <label id="label-preco" for="input-preco">Preço Médio / Justo (R$)</label>
+          <input id="input-preco" type="number" step="0.01" placeholder="Automático..." />
+        </div>
+      </div>
+
+      <div class="form-group checkbox-row">
+        <input id="check-cofre" type="checkbox" />
+        <label for="check-cofre">Alocar no Cofre Travado (Reserva)</label>
+      </div>
+
+      <button class="btn-primary full" onclick="confirmarAdicao()">Confirmar Adição</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
