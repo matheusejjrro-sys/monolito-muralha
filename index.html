@@ -2,106 +2,172 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Monólito Muralha — Carteira 50+ Anos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-wallpaper"></div>
   <div class="bg-overlay"></div>
 
-  <main class="app">
-    <!-- Cabeçalho -->
-    <header class="header">
+  <div class="app-shell">
+    <!-- Cabeçalho Limpo -->
+    <header class="topbar">
       <div class="brand">
-        <div class="shield">◆</div>
-        <div>
+        <div class="brand-icon">◆</div>
+        <div class="brand-text">
           <h1>MONÓLITO MURALHA</h1>
-          <p>Carteira Previdenciária • 50+ Anos</p>
+          <span>CARTEIRA PREVIDENCIÁRIA • 50+ ANOS</span>
         </div>
       </div>
+      <button class="icon-btn" title="Backup & Dados" onclick="abrirBackup()">⚙</button>
     </header>
 
-    <!-- Resumo (Sinais Vitais) -->
-    <section class="summary-grid">
-      <div class="card stat">
-        <span class="label">Patrimônio Total</span>
-        <strong id="stat-total">R$ 0,00</strong>
-      </div>
-      <div class="card stat">
-        <span class="label">Cofre Travado</span>
-        <strong id="stat-cofre">R$ 0,00</strong>
-      </div>
-      <div class="card stat">
-        <span class="label">Rentabilidade</span>
-        <strong id="stat-rent" class="gold">+0,0% vs CDI</strong>
-      </div>
-    </section>
-
-    <!-- Botões de Ação Rápida -->
-    <section class="actions">
-      <button class="btn-primary" onclick="abrirModal(false)">+ Adicionar Ativo / Cofre</button>
-      <button class="btn-secondary" onclick="abrirModal(true)">+ Aporte no Cofre</button>
-    </section>
-
-    <!-- Gráfico de Rentabilidade vs Benchmarks -->
-    <section class="card chart-card">
-      <div class="chart-header">
-        <div>
-          <h2>Rentabilidade vs Benchmarks</h2>
-          <p class="legend">
-            <span class="dot gold"></span> Muralha
-            <span class="dot cdi"></span> CDI
-            <span class="dot selic"></span> Selic
-            <span class="dot ibov"></span> IBOV
-          </p>
+    <!-- ABA 1: CARTEIRA -->
+    <main id="tab-carteira" class="tab-view active">
+      <!-- Resumo (Sinais Vitais) -->
+      <section class="hero-card glass">
+        <div class="hero-top">
+          <div>
+            <span class="label">Patrimônio Total</span>
+            <div id="stat-total" class="hero-value tabular">R$ 0,00</div>
+          </div>
+          <div class="hero-badge">
+            <span id="stat-rent" class="tabular">+24,8%</span>
+            <small>vs. CDI</small>
+          </div>
         </div>
-        <div class="periods">
-          <button class="period-btn" data-p="1M">1M</button>
-          <button class="period-btn" data-p="6M">6M</button>
-          <button class="period-btn active" data-p="1A">1A</button>
-          <button class="period-btn" data-p="5A">5A</button>
-          <button class="period-btn" data-p="MAX">MAX</button>
+        <div class="hero-divider"></div>
+        <div class="hero-subgrid">
+          <div class="substat">
+            <span class="label">Ações (Muralha)</span>
+            <strong id="stat-acoes" class="tabular">R$ 0,00</strong>
+          </div>
+          <div class="substat">
+            <span class="label">Cofre Travado</span>
+            <strong id="stat-cofre" class="tabular gold">R$ 0,00</strong>
+          </div>
+          <div class="substat">
+            <span class="label">Ativos</span>
+            <strong id="stat-qtd" class="tabular">0</strong>
+          </div>
         </div>
-      </div>
-      <svg id="chart-svg" viewBox="0 0 360 120" class="chart-svg"></svg>
-    </section>
+      </section>
 
-    <!-- Lista de Ativos -->
-    <section class="card list-card">
-      <div class="list-header">
-        <h2>Ativos em Monitoramento (<span id="count-ativos">0</span>)</h2>
-      </div>
-      <div id="lista-ativos" class="ativos-list"></div>
-    </section>
+      <!-- Botões de Ação -->
+      <section class="action-row">
+        <button class="btn-gold" onclick="abrirModal(false)">
+          <span>+</span> Adicionar Ativo
+        </button>
+        <button class="btn-outline" onclick="abrirModal(true)">
+          <span>◆</span> Aporte no Cofre
+        </button>
+      </section>
 
-    <!-- Rodapé / Backup -->
-    <footer class="footer-actions">
-      <button class="btn-ghost" onclick="exportarBackup()">Exportar Backup (.json)</button>
-      <label class="btn-ghost" style="cursor:pointer;">
-        Importar Backup
-        <input type="file" accept=".json" hidden onchange="importarBackup(event)" />
-      </label>
-    </footer>
-  </main>
+      <!-- Gráfico de Rentabilidade vs Benchmarks -->
+      <section class="glass card-pad">
+        <div class="section-head">
+          <div>
+            <h2>Rentabilidade vs Benchmarks</h2>
+            <div class="legend">
+              <span><i class="dot gold"></i> Muralha</span>
+              <span><i class="dot cdi"></i> CDI</span>
+              <span><i class="dot selic"></i> Selic</span>
+              <span><i class="dot ibov"></i> IBOV</span>
+            </div>
+          </div>
+          <div class="period-pills">
+            <button class="pill" data-p="1M">1M</button>
+            <button class="pill" data-p="6M">6M</button>
+            <button class="pill active" data-p="1A">1A</button>
+            <button class="pill" data-p="5A">5A</button>
+            <button class="pill" data-p="MAX">MAX</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart-svg" viewBox="0 0 360 140" preserveAspectRatio="none"></svg>
+          <div id="chart-tooltip" class="chart-tooltip tabular"></div>
+        </div>
+      </section>
 
-  <!-- Modal + Adicionar Ativo / Cofre -->
+      <!-- Lista de Ativos com Sparklines e 5 Indicadores -->
+      <section class="glass card-pad">
+        <div class="section-head">
+          <h2>Ativos em Monitoramento (<span id="count-ativos">0</span>)</h2>
+          <span class="hint">Toque para ver indicadores</span>
+        </div>
+        <div id="lista-ativos" class="asset-list"></div>
+      </section>
+    </main>
+
+    <!-- ABA 2: RADAR -->
+    <main id="tab-radar" class="tab-view">
+      <section class="glass card-pad">
+        <div class="section-head">
+          <h2>Radar Muralha</h2>
+          <span class="badge verde">ATIVO</span>
+        </div>
+        <p class="radar-desc">Monitoramento focado apenas em governança, lucro consistente e margem de segurança. Sem ruído de curto prazo.</p>
+        <div id="lista-radar" class="asset-list"></div>
+      </section>
+    </main>
+
+    <!-- ABA 3: COFRE TRAVADO -->
+    <main id="tab-cofre" class="tab-view">
+      <section class="hero-card glass">
+        <span class="label">Saldo no Cofre Travado</span>
+        <div id="cofre-total-view" class="hero-value gold tabular">R$ 0,00</div>
+        <p class="radar-desc" style="margin-top:6px;">Reserva em liquidez (Selic, CDI, CDB, Prefixado ou IPCA+) pronta para quedas de 35% a 90% na Bolsa.</p>
+      </section>
+      <section class="action-row" style="grid-template-columns: 1fr;">
+        <button class="btn-gold" onclick="abrirModal(true)">+ Novo Aporte no Cofre</button>
+      </section>
+      <section class="glass card-pad">
+        <div class="section-head">
+          <h2>Títulos & Reservas</h2>
+        </div>
+        <div id="lista-cofre" class="asset-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Navegação Inferior Fixa (Estilo App Nativo) -->
+  <nav class="bottom-nav glass-nav">
+    <button class="nav-item active" data-tab="tab-carteira" onclick="trocarAba(this)">
+      <span class="nav-icon">◈</span>
+      <span>Carteira</span>
+    </button>
+    <button class="nav-item" data-tab="tab-radar" onclick="trocarAba(this)">
+      <span class="nav-icon">◎</span>
+      <span>Radar</span>
+    </button>
+    <button class="nav-item" data-tab="tab-cofre" onclick="trocarAba(this)">
+      <span class="nav-icon">⬡</span>
+      <span>Cofre</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Adicionar Ativo / Cofre -->
   <div id="modal-bg" class="modal-bg" onclick="if(event.target===this) fecharModal()">
-    <div class="modal card">
-      <div class="modal-header">
-        <h3>+ Adicionar Ativo / Cofre</h3>
+    <div class="modal glass">
+      <div class="modal-head">
+        <h3 id="modal-title">+ Adicionar Ativo</h3>
         <button class="close-btn" onclick="fecharModal()">✕</button>
       </div>
 
-      <div class="form-group" style="position:relative;">
-        <label for="input-busca">Buscar ativo (Ação, CDB, CDI, Selic, IPCA+)</label>
+      <div class="field" style="position:relative;">
+        <label for="input-busca">Buscar ativo (Ação, CDB, Selic, Prefixado, IPCA+)</label>
         <input id="input-busca" type="text" autocomplete="off" placeholder="Ex: WEGE3, Itaú, Tesouro IPCA+..." />
         <div id="sugestoes" class="sugestoes"></div>
       </div>
 
       <div id="info-justo" class="info-justo"></div>
 
-      <div class="form-row">
-        <div class="form-group">
+      <div class="field-row">
+        <div class="field">
           <label for="input-categoria">Categoria</label>
           <select id="input-categoria">
             <option value="Ação B3">Ação B3</option>
@@ -110,29 +176,47 @@
             <option value="Tesouro IPCA+">Tesouro IPCA+</option>
           </select>
         </div>
-        <div class="form-group">
+        <div class="field">
           <label for="input-data">Data do Aporte</label>
           <input id="input-data" type="date" />
         </div>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label id="label-qtd" for="input-qtd">Quantidade / Valor (R$)</label>
+      <div class="field-row">
+        <div class="field">
+          <label for="input-qtd">Quantidade / Valor (R$)</label>
           <input id="input-qtd" type="number" step="0.01" placeholder="Ex: 10 ou 1000" />
         </div>
-        <div class="form-group">
-          <label id="label-preco" for="input-preco">Preço Médio / Justo (R$)</label>
+        <div class="field">
+          <label for="input-preco">Preço Médio / Justo (R$)</label>
           <input id="input-preco" type="number" step="0.01" placeholder="Automático..." />
         </div>
       </div>
 
-      <div class="form-group checkbox-row">
+      <label class="toggle-row">
         <input id="check-cofre" type="checkbox" />
-        <label for="check-cofre">Alocar no Cofre Travado (Reserva)</label>
-      </div>
+        <span>Alocar no <strong>Cofre Travado</strong> (Reserva)</span>
+      </label>
 
-      <button class="btn-primary full" onclick="confirmarAdicao()">Confirmar Adição</button>
+      <button class="btn-gold full" onclick="confirmarAdicao()">Confirmar Adição</button>
+    </div>
+  </div>
+
+  <!-- Modal Discreto de Backup -->
+  <div id="backup-bg" class="modal-bg" onclick="if(event.target===this) fecharBackup()">
+    <div class="modal glass">
+      <div class="modal-head">
+        <h3>Backup Local (.json)</h3>
+        <button class="close-btn" onclick="fecharBackup()">✕</button>
+      </div>
+      <p class="radar-desc">Seus dados ficam salvos apenas no seu aparelho (<code>localStorage</code>). Use o backup para exportar ou restaurar em outro celular.</p>
+      <div class="action-row" style="margin-top:12px;">
+        <button class="btn-gold" onclick="exportarBackup()">Exportar Backup</button>
+        <label class="btn-outline" style="text-align:center; cursor:pointer;">
+          Importar JSON
+          <input type="file" accept=".json" hidden onchange="importarBackup(event)" />
+        </label>
+      </div>
     </div>
   </div>
 
